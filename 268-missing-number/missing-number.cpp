@@ -1,11 +1,14 @@
 class Solution {
 public:
     int missingNumber(vector<int>& nums) {
-        int sum = 0,n = nums.size();
+        int sum = 0;
         for(int i=0;i<nums.size();i++){
             sum = sum + nums[i];
         }
-        int add = (n)*(n+1)/2;
-        return add - sum;
+        int org = 0;
+        for(int i=0;i<nums.size();i++){
+            org = org + i+1;
+        }
+        return org - sum;
     }
 };
